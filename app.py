@@ -322,7 +322,9 @@ with tabs[1]:
                     'Reason': reason,
                 })
 
-        df_neg = pd.DataFrame(neg_list).sort_values('Spend', ascending=False)
+        df_neg = pd.DataFrame(neg_list)
+        if len(df_neg) > 0 and 'Spend' in df_neg.columns:
+            df_neg = df_neg.sort_values('Spend', ascending=False)
 
         if len(df_neg) > 0:
             # Summary metrics
@@ -431,8 +433,9 @@ with tabs[2]:
                     'Recommendation': " | ".join(recs),
                 })
 
-        df_bid = pd.DataFrame(bid_recs).sort_values('Spend', ascending=False)
-
+        df_bid = pd.DataFrame(bid_recs)
+        if len(df_bid) > 0 and 'Spend' in df_bid.columns:
+            df_bid = df_bid.sort_values('Spend', ascending=False)
         if len(df_bid) > 0:
             cols = st.columns(3)
             scale_count = len(df_bid[df_bid['Priority'] == '🟢 SCALE'])
@@ -507,7 +510,9 @@ with tabs[3]:
                     'Priority': '🟠'
                 })
 
-        df_struct = pd.DataFrame(structure_recs).sort_values('Spend', ascending=False) if structure_recs else pd.DataFrame()
+        df_struct = pd.DataFrame(structure_recs) if structure_recs else pd.DataFrame()
+        if len(df_struct) > 0 and 'Spend' in df_struct.columns:
+            df_struct = df_struct.sort_values('Spend', ascending=False)
 
         if len(df_struct) > 0:
             st.dataframe(df_struct, use_container_width=True, height=400)
@@ -560,7 +565,9 @@ with tabs[4]:
                     'Priority': '🔴 HIGH'
                 })
 
-        df_qw = pd.DataFrame(quick_wins).sort_values('Est. Savings', ascending=False)
+        df_qw = pd.DataFrame(quick_wins)
+        if len(df_qw) > 0 and 'Est. Savings' in df_qw.columns:
+            df_qw = df_qw.sort_values('Est. Savings', ascending=False)
 
         if len(df_qw) > 0:
             total_savings = df_qw['Est. Savings'].sum()
